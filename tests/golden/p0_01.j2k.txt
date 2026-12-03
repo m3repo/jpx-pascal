@@ -1,0 +1,33 @@
+J2K @0 +7390 = 7390 bytes
+  SOC @0 +2
+  SIZ @2 +43 = 128 x 128, 1 component(s), 8 bit
+    Lsiz @4 +2 = 41
+    Rsiz @6 +2 = $0001
+    Xsiz, Ysiz, XOsiz, YOsiz @8 +16 = 128, 128, 0, 0
+    XTsiz, YTsiz, XTOsiz, YTOsiz @24 +16 = 128, 128, 0, 0
+    Csiz @40 +2 = 1
+    Component 0 @42 +3 = 8 bit, 1 x 1
+  QCD @45 +15 = style 0, 2 guard bits, 10 step sizes
+    Lqcd @47 +2 = 13
+    Sqcd @49 +1 = no quantization, 2 guard bits
+    SPqcd @50 +10 = 8 9 9 10 9 9 10 9 9 10
+  COD @60 +14 = RLCP, 1 layers, 3 levels, code-block 64x64, 5/3
+    Lcod @62 +2 = 12
+    Scod @64 +1
+    Progression order @65 +1 = RLCP
+    Layers @66 +2 = 1
+    MCT @68 +1 = 0
+    Levels @69 +1 = 3
+    xcb, ycb @70 +2 = 64 x 64
+    Code-block style @72 +1 = none
+    Transformation @73 +1 = 5/3 reversible
+  Tile-part 0.0 @74 +7314
+    SOT @74 +12 = tile 0, part 0 of 1, 7314 bytes
+      Lsot @76 +2 = 10
+      Isot @78 +2 = 0
+      Psot @80 +4 = 7314
+      TPsot @84 +1 = 0
+      TNsot @85 +1 = 1
+    SOD @86 +2
+    Packet data @88 +7300 = 7300 bytes
+  EOC @7388 +2

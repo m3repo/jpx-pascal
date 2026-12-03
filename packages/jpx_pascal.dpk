@@ -1,0 +1,51 @@
+﻿package jpx_pascal;
+
+{ jpx-pascal as a Delphi runtime package (RTL only, no design-time part).
+
+  Copyright 2026 Martin Niedergesäß. Licensed under the Apache License,
+  Version 2.0 (see LICENSE). }
+
+{$R *.res}
+{$IFDEF IMPLICITBUILDING This IFDEF should not be used by users}
+{$ALIGN 8}
+{$ASSERTIONS OFF}
+{$BOOLEVAL OFF}
+{$DEBUGINFO OFF}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS OFF}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION ON}
+{$OVERFLOWCHECKS OFF}
+{$RANGECHECKS OFF}
+{$REFERENCEINFO OFF}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES OFF}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST OFF}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$DEFINE RELEASE}
+{$ENDIF IMPLICITBUILDING}
+{$DESCRIPTION 'jpx-pascal - JPEG 2000 decoder'}
+{$LIBSUFFIX AUTO}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl;
+
+contains
+  Jpx.Types in '..\src\Jpx.Types.pas',
+  Jpx.Codestream in '..\src\Jpx.Codestream.pas',
+  Jpx.Boxes in '..\src\Jpx.Boxes.pas',
+  Jpx.Mq in '..\src\Jpx.Mq.pas',
+  Jpx.Tier1 in '..\src\Jpx.Tier1.pas',
+  Jpx.Tier2 in '..\src\Jpx.Tier2.pas',
+  Jpx.Transform in '..\src\Jpx.Transform.pas',
+  Jpx.Decoder in '..\src\Jpx.Decoder.pas';
+
+end.

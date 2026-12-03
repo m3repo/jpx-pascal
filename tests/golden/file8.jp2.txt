@@ -1,0 +1,65 @@
+JP2 @0 +150619 = jp2, 150619 bytes
+  jP   @0 +12
+    LBox, TBox @0 +8 = 12, jP  
+  ftyp @12 +24 = jp2  (\00\00\00\01, jp2 )
+    LBox, TBox @12 +8 = 24, ftyp
+    BR @20 +4 = jp2 
+    MinV @24 +4 = 0
+    CL @28 +8 = \00\00\00\01, jp2 
+  jp2h @36 +455
+    LBox, TBox @36 +8 = 455, jp2h
+    ihdr @44 +22 = 700 x 400, 1 component(s)
+      LBox, TBox @44 +8 = 22, ihdr
+      HEIGHT, WIDTH @52 +8 = 400, 700
+      NC @60 +2 = 1
+      BPC @62 +1 = 8 bit
+      C @63 +1 = 7
+      UnkC @64 +1 = 0
+      IPR @65 +1 = 0
+    colr @66 +425 = ICC profile, 414 bytes
+      LBox, TBox @66 +8 = 425, colr
+      METH @74 +1 = restricted ICC
+      PREC @75 +1 = 0
+      APPROX @76 +1 = 1
+      PROFILE @77 +414 = 414 bytes
+  xml  @491 +385
+    LBox, TBox @491 +8 = 385, xml 
+  jp2c @876 +148833 = 148825 bytes
+    LBox, TBox @876 +8 = 148833, jp2c
+    SOC @884 +2
+    SIZ @886 +43 = 700 x 400, 1 component(s), 8 bit
+      Lsiz @888 +2 = 41
+      Rsiz @890 +2 = $0001
+      Xsiz, Ysiz, XOsiz, YOsiz @892 +16 = 700, 400, 0, 0
+      XTsiz, YTsiz, XTOsiz, YTOsiz @908 +16 = 700, 400, 0, 0
+      Csiz @924 +2 = 1
+      Component 0 @926 +3 = 8 bit, 1 x 1
+    QCD @929 +21 = style 0, 2 guard bits, 16 step sizes
+      Lqcd @931 +2 = 19
+      Sqcd @933 +1 = no quantization, 2 guard bits
+      SPqcd @934 +16 = 8 9 9 10 9 9 10 9 9 10 9 9 10 9 9 10
+    COD @950 +14 = LRCP, 1 layers, 5 levels, code-block 64x64, 5/3
+      Lcod @952 +2 = 12
+      Scod @954 +1
+      Progression order @955 +1 = LRCP
+      Layers @956 +2 = 1
+      MCT @958 +1 = 0
+      Levels @959 +1 = 5
+      xcb, ycb @960 +2 = 64 x 64
+      Code-block style @962 +1 = none
+      Transformation @963 +1 = 5/3 reversible
+    COM @964 +39 = Created by RJ2K version 0.10.2(0)
+      Lcom @966 +2 = 37
+      Rcom @968 +2 = 1
+    Tile-part 0.0 @1003 +148704
+      SOT @1003 +12 = tile 0, part 0 of 1, 148704 bytes
+        Lsot @1005 +2 = 10
+        Isot @1007 +2 = 0
+        Psot @1009 +4 = 148704
+        TPsot @1013 +1 = 0
+        TNsot @1014 +1 = 1
+      SOD @1015 +2
+      Packet data @1017 +148690 = 148690 bytes
+    EOC @149707 +2
+  xml  @149709 +910
+    LBox, TBox @149709 +8 = 910, xml 

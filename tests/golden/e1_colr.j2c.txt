@@ -1,0 +1,117 @@
+J2K @0 +67792 = 67792 bytes
+  SOC @0 +2
+  SIZ @2 +49 = 256 x 149, 3 component(s), 8 bit, 4 x 2 tiles
+    Lsiz @4 +2 = 47
+    Rsiz @6 +2 = $0000
+    Xsiz, Ysiz, XOsiz, YOsiz @8 +16 = 257, 150, 1, 1
+    XTsiz, YTsiz, XTOsiz, YTOsiz @24 +16 = 79, 101, 1, 1
+    Csiz @40 +2 = 3
+    Component 0 @42 +3 = 8 bit, 1 x 1
+    Component 1 @45 +3 = 8 bit, 1 x 1
+    Component 2 @48 +3 = 8 bit, 1 x 1
+  COD @51 +20 = LRCP, 4 layers, MCT, 5 levels, code-block 64x64, 5/3
+    Lcod @53 +2 = 18
+    Scod @55 +1 = precincts
+    Progression order @56 +1 = LRCP
+    Layers @57 +2 = 4
+    MCT @59 +1 = 1
+    Levels @60 +1 = 5
+    xcb, ycb @61 +2 = 64 x 64
+    Code-block style @63 +1 = none
+    Transformation @64 +1 = 5/3 reversible
+    Precincts @65 +6 = 32x32, 32x32, 32x32, 32x32, 32x32, 32x32
+  QCD @71 +21 = style 0, 2 guard bits, 16 step sizes
+    Lqcd @73 +2 = 19
+    Sqcd @75 +1 = no quantization, 2 guard bits
+    SPqcd @76 +16 = 8 9 9 10 9 9 10 9 9 10 9 9 10 9 9 10
+  COM @92 +16 = Kakadu-2.0
+    Lcom @94 +2 = 14
+    Rcom @96 +2 = 1
+  Tile-part 0.0 @108 +13821
+    SOT @108 +12 = tile 0, part 0 of 1, 13821 bytes
+      Lsot @110 +2 = 10
+      Isot @112 +2 = 0
+      Psot @114 +4 = 13821
+      TPsot @118 +1 = 0
+      TNsot @119 +1 = 1
+    SOD @120 +2
+    Packet data @122 +13807 = 13807 bytes
+  Tile-part 1.0 @13929 +168
+    SOT @13929 +12 = tile 1, part 0 of 0, 168 bytes
+      Lsot @13931 +2 = 10
+      Isot @13933 +2 = 1
+      Psot @13935 +4 = 168
+      TPsot @13939 +1 = 0
+      TNsot @13940 +1 = 0
+    POC @13941 +11 = 1 change(s)
+      Lpoc @13943 +2 = 9
+      Change 0 @13945 +7 = PCRL: resolutions 0..9, components 0..9, layers up to 1
+    SOD @13952 +2
+    Packet data @13954 +143 = 143 bytes
+  Tile-part 2.0 @14097 +13513
+    SOT @14097 +12 = tile 2, part 0 of 1, 13513 bytes
+      Lsot @14099 +2 = 10
+      Isot @14101 +2 = 2
+      Psot @14103 +4 = 13513
+      TPsot @14107 +1 = 0
+      TNsot @14108 +1 = 1
+    SOD @14109 +2
+    Packet data @14111 +13499 = 13499 bytes
+  Tile-part 3.0 @27610 +3927
+    SOT @27610 +12 = tile 3, part 0 of 1, 3927 bytes
+      Lsot @27612 +2 = 10
+      Isot @27614 +2 = 3
+      Psot @27616 +4 = 3927
+      TPsot @27620 +1 = 0
+      TNsot @27621 +1 = 1
+    SOD @27622 +2
+    Packet data @27624 +3913 = 3913 bytes
+  Tile-part 4.0 @31537 +6303
+    SOT @31537 +12 = tile 4, part 0 of 1, 6303 bytes
+      Lsot @31539 +2 = 10
+      Isot @31541 +2 = 4
+      Psot @31543 +4 = 6303
+      TPsot @31547 +1 = 0
+      TNsot @31548 +1 = 1
+    SOD @31549 +2
+    Packet data @31551 +6289 = 6289 bytes
+  Tile-part 5.0 @37840 +6553
+    SOT @37840 +12 = tile 5, part 0 of 1, 6553 bytes
+      Lsot @37842 +2 = 10
+      Isot @37844 +2 = 5
+      Psot @37846 +4 = 6553
+      TPsot @37850 +1 = 0
+      TNsot @37851 +1 = 1
+    SOD @37852 +2
+    Packet data @37854 +6539 = 6539 bytes
+  Tile-part 6.0 @44393 +7404
+    SOT @44393 +12 = tile 6, part 0 of 1, 7404 bytes
+      Lsot @44395 +2 = 10
+      Isot @44397 +2 = 6
+      Psot @44399 +4 = 7404
+      TPsot @44403 +1 = 0
+      TNsot @44404 +1 = 1
+    SOD @44405 +2
+    Packet data @44407 +7390 = 7390 bytes
+  Tile-part 7.0 @51797 +2204
+    SOT @51797 +12 = tile 7, part 0 of 1, 2204 bytes
+      Lsot @51799 +2 = 10
+      Isot @51801 +2 = 7
+      Psot @51803 +4 = 2204
+      TPsot @51807 +1 = 0
+      TNsot @51808 +1 = 1
+    SOD @51809 +2
+    Packet data @51811 +2190 = 2190 bytes
+  Tile-part 1.1 @54001 +13789
+    SOT @54001 +12 = tile 1, part 1 of 2, 13789 bytes
+      Lsot @54003 +2 = 10
+      Isot @54005 +2 = 1
+      Psot @54007 +4 = 13789
+      TPsot @54011 +1 = 1
+      TNsot @54012 +1 = 2
+    POC @54013 +11 = 1 change(s)
+      Lpoc @54015 +2 = 9
+      Change 0 @54017 +7 = RLCP: resolutions 0..9, components 0..9, layers up to 5
+    SOD @54024 +2
+    Packet data @54026 +13764 = 13764 bytes
+  EOC @67790 +2

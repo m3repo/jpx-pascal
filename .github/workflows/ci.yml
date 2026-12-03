@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # openjpeg-data at the state the golden files were made with
+  OPENJPEG_DATA_COMMIT: 39524bd3a601d90ed8e0177559400d23945f96a9
+
+jobs:
+  fpc-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Free Pascal
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q fpc
+          fpc -iV
+
+      - name: Build (range, overflow and stack checks on)
+        run: bash build-fpc.sh
+
+      - name: Built-in tests
+        run: build/JpxTest
+
+      - name: Cache conformance data
+        id: cache-data
+        uses: actions/cache@v4
+        with:
+          path: openjpeg-data
+          key: openjpeg-data-${{ env.OPENJPEG_DATA_COMMIT }}
+
+      - name: Fetch conformance data (openjpeg-data)
+        if: steps.cache-data.outputs.cache-hit != 'true'
+        run: |
+          git init -q openjpeg-data
+          cd openjpeg-data
+          git remote add origin https://github.com/uclouvain/openjpeg-data
+          git sparse-checkout set input/conformance baseline/conformance
+          git fetch -q --depth 1 --filter=blob:none origin "$OPENJPEG_DATA_COMMIT"
+          git checkout -q FETCH_HEAD
+
+      - name: Structure (golden files), threads, damaged files
+        run: |
+          build/JpxTest openjpeg-data/input/conformance tests/golden
+          git status --porcelain tests/golden
+          test -z "$(git status --porcelain tests/golden)"
+
+      - name: ISO/IEC 15444-4 conformance, class 1
+        run: build/JpxTest -conformance openjpeg-data/input/conformance openjpeg-data/baseline/conformance
+
+      - name: Fuzzing, 2 minutes
+        run: build/JpxFuzz openjpeg-data/input/conformance -seconds 120 -seed ${{ github.run_number }}
+
+      - name: Keep fuzzing findings
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-out
+          path: fuzz-out/
+          if-no-files-found: ignore
+
+  lazarus-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lazarus
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q lazarus
+          lazbuild --version
+
+      - name: Build packages/jpx_pascal.lpk
+        run: lazbuild packages/jpx_pascal.lpk

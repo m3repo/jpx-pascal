@@ -1,0 +1,69 @@
+JP2 @0 +300208 = jp2, 300208 bytes
+  jP   @0 +12
+    LBox, TBox @0 +8 = 12, jP  
+  ftyp @12 +24 = jp2  (\00\00\00\01, jp2 )
+    LBox, TBox @12 +8 = 24, ftyp
+    BR @20 +4 = jp2 
+    MinV @24 +4 = 0
+    CL @28 +8 = \00\00\00\01, jp2 
+  jp2h @36 +847
+    LBox, TBox @36 +8 = 847, jp2h
+    ihdr @44 +22 = 768 x 512, 1 component(s)
+      LBox, TBox @44 +8 = 22, ihdr
+      HEIGHT, WIDTH @52 +8 = 512, 768
+      NC @60 +2 = 1
+      BPC @62 +1 = 8 bit
+      C @63 +1 = 7
+      UnkC @64 +1 = 0
+      IPR @65 +1 = 0
+    pclr @66 +782 = 256 entries x 3 channels
+      LBox, TBox @66 +8 = 782, pclr
+      NE @74 +2 = 256
+      NPC @76 +1 = 3
+      B @77 +3
+      C @80 +768
+    cmap @848 +20 = 3 channel(s)
+      LBox, TBox @848 +8 = 20, cmap
+      Channel 0 @856 +4 = component 0, palette column 0
+      Channel 1 @860 +4 = component 0, palette column 1
+      Channel 2 @864 +4 = component 0, palette column 2
+    colr @868 +15 = sRGB
+      LBox, TBox @868 +8 = 15, colr
+      METH @876 +1 = enumerated
+      PREC @877 +1 = 0
+      APPROX @878 +1 = 1
+      EnumCS @879 +4 = sRGB
+  jp2c @883 +299325 = 299317 bytes
+    LBox, TBox @883 +8 = 299325, jp2c
+    SOC @891 +2
+    SIZ @893 +43 = 768 x 512, 1 component(s), 8 bit
+      Lsiz @895 +2 = 41
+      Rsiz @897 +2 = $0001
+      Xsiz, Ysiz, XOsiz, YOsiz @899 +16 = 768, 512, 0, 0
+      XTsiz, YTsiz, XTOsiz, YTOsiz @915 +16 = 768, 512, 0, 0
+      Csiz @931 +2 = 1
+      Component 0 @933 +3 = 8 bit, 1 x 1
+    COD @936 +14 = LRCP, 1 layers, 5 levels, code-block 64x64, 5/3
+      Lcod @938 +2 = 12
+      Scod @940 +1
+      Progression order @941 +1 = LRCP
+      Layers @942 +2 = 1
+      MCT @944 +1 = 0
+      Levels @945 +1 = 5
+      xcb, ycb @946 +2 = 64 x 64
+      Code-block style @948 +1 = none
+      Transformation @949 +1 = 5/3 reversible
+    QCD @950 +21 = style 0, 1 guard bits, 16 step sizes
+      Lqcd @952 +2 = 19
+      Sqcd @954 +1 = no quantization, 1 guard bits
+      SPqcd @955 +16 = 10 11 11 12 11 11 12 11 11 12 11 11 12 11 11 12
+    Tile-part 0.0 @971 +299235
+      SOT @971 +12 = tile 0, part 0 of 1, 299235 bytes
+        Lsot @973 +2 = 10
+        Isot @975 +2 = 0
+        Psot @977 +4 = 299235
+        TPsot @981 +1 = 0
+        TNsot @982 +1 = 1
+      SOD @983 +2
+      Packet data @985 +299221 = 299221 bytes
+    EOC @300206 +2

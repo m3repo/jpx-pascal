@@ -1,0 +1,36 @@
+J2K @0 +285 = 285 bytes
+  SOC @0 +2
+  SIZ @2 +43 = 3 x 5, 1 component(s), 8 bit
+    Lsiz @4 +2 = 41
+    Rsiz @6 +2 = $0001
+    Xsiz, Ysiz, XOsiz, YOsiz @8 +16 = 3, 5, 0, 0
+    XTsiz, YTsiz, XTOsiz, YTOsiz @24 +16 = 3, 5, 0, 0
+    Csiz @40 +2 = 1
+    Component 0 @42 +3 = 8 bit, 1 x 1
+  COD @45 +14 = LRCP, 1 layers, 3 levels, code-block 32x32, 5/3, terminate all
+    Lcod @47 +2 = 12
+    Scod @49 +1 = SOP
+    Progression order @50 +1 = LRCP
+    Layers @51 +2 = 1
+    MCT @53 +1 = 0
+    Levels @54 +1 = 3
+    xcb, ycb @55 +2 = 32 x 32
+    Code-block style @57 +1 = terminate all
+    Transformation @58 +1 = 5/3 reversible
+  QCD @59 +15 = style 0, 3 guard bits, 10 step sizes
+    Lqcd @61 +2 = 13
+    Sqcd @63 +1 = no quantization, 3 guard bits
+    SPqcd @64 +10 = 8 9 9 10 9 9 10 9 9 10
+  COM @74 +47 = Creator: AV-J2K (c) 2000,2001 Algo Vision
+    Lcom @76 +2 = 45
+    Rcom @78 +2 = 1
+  Tile-part 0.0 @121 +162
+    SOT @121 +12 = tile 0, part 0 of 1, 162 bytes
+      Lsot @123 +2 = 10
+      Isot @125 +2 = 0
+      Psot @127 +4 = 162
+      TPsot @131 +1 = 0
+      TNsot @132 +1 = 1
+    SOD @133 +2
+    Packet data @135 +148 = 148 bytes
+  EOC @283 +2

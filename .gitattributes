@@ -1,0 +1,9 @@
+# CRLF in the working tree (Delphi on Windows), LF only for shell scripts.
+* text=auto eol=crlf
+*.sh text eol=lf
+*.jp2 binary
+*.j2k binary
+*.j2c binary
+*.jpx binary
+*.pgm binary
+*.ppm binary

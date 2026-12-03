@@ -1,0 +1,9 @@
+jpx-pascal - a JPEG 2000 decoder in Object Pascal
+Copyright 2026 Martin Niedergesäß
+
+This product includes software derived from pdf.js
+(https://github.com/mozilla/pdf.js), file src/core/jpx.js, tag v4.1.392
+(commit fcb76a78ddbbbb3b23d95b5866f0af3ccf834c7e), the last release with the
+JavaScript JPEG 2000 decoder. Copyright 2012 Mozilla Foundation, licensed
+under the Apache License, Version 2.0. The code was translated to Object
+Pascal and modified; units derived from it say so in their header.

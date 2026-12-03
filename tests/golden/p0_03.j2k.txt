@@ -1,0 +1,85 @@
+J2K @0 +12845 = 12845 bytes
+  SOC @0 +2
+  SIZ @2 +43 = 256 x 256, 1 component(s), 4 bit, 2 x 2 tiles
+    Lsiz @4 +2 = 41
+    Rsiz @6 +2 = $0001
+    Xsiz, Ysiz, XOsiz, YOsiz @8 +16 = 256, 256, 0, 0
+    XTsiz, YTsiz, XTOsiz, YTOsiz @24 +16 = 128, 128, 0, 0
+    Csiz @40 +2 = 1
+    Component 0 @42 +3 = 4 bit signed, 1 x 1
+  COD @45 +14 = PCRL, 8 layers, 1 levels, code-block 64x64, 5/3
+    Lcod @47 +2 = 12
+    Scod @49 +1 = SOP
+    Progression order @50 +1 = PCRL
+    Layers @51 +2 = 8
+    MCT @53 +1 = 0
+    Levels @54 +1 = 1
+    xcb, ycb @55 +2 = 64 x 64
+    Code-block style @57 +1 = none
+    Transformation @58 +1 = 5/3 reversible
+  QCD @59 +7 = style 1, 2 guard bits, 1 step sizes
+    Lqcd @61 +2 = 5
+    Sqcd @63 +1 = scalar derived, 2 guard bits
+    SPqcd @64 +2 = 0/0
+  QCC @66 +10 = component 0: style 0, 2 guard bits
+    Lqcc @68 +2 = 8
+    Cqcc @70 +1 = 0
+    Sqcd @71 +1 = no quantization, 2 guard bits
+    SPqcd @72 +4 = 4 5 5 6
+  POC @76 +11 = 1 change(s)
+    Lpoc @78 +2 = 9
+    Change 0 @80 +7 = LRCP: resolutions 0..32, components 0..254, layers up to 8
+  CRG @87 +8 = 1 component(s)
+    Lcrg @89 +2 = 6
+  COM @95 +47 = Creator: AV-J2K (c) 2000,2001 Algo Vision
+    Lcom @97 +2 = 45
+    Rcom @99 +2 = 1
+  COM @142 +58 = Creator: AV-J2K (c) 2000,2001 Algo Vision Technology
+    Lcom @144 +2 = 56
+    Rcom @146 +2 = 1
+  COM @200 +68 = 62 bytes binary
+    Lcom @202 +2 = 66
+    Rcom @204 +2 = 0
+  TLM @268 +30 = 4 tile-part(s)
+    Ltlm @270 +2 = 28
+  Tile-part 0.0 @298 +4267
+    SOT @298 +12 = tile 0, part 0 of 1, 4267 bytes
+      Lsot @300 +2 = 10
+      Isot @302 +2 = 0
+      Psot @304 +4 = 4267
+      TPsot @308 +1 = 0
+      TNsot @309 +1 = 1
+    RGN @310 +7 = component 0, shift 7
+      Lrgn @312 +2 = 5
+      Crgn @314 +1 = 0
+      SPrgn @316 +1 = 7
+    SOD @317 +2
+    Packet data @319 +4246 = 4246 bytes
+  Tile-part 1.0 @4565 +2117
+    SOT @4565 +12 = tile 1, part 0 of 1, 2117 bytes
+      Lsot @4567 +2 = 10
+      Isot @4569 +2 = 1
+      Psot @4571 +4 = 2117
+      TPsot @4575 +1 = 0
+      TNsot @4576 +1 = 1
+    SOD @4577 +2
+    Packet data @4579 +2103 = 2103 bytes
+  Tile-part 2.0 @6682 +4080
+    SOT @6682 +12 = tile 2, part 0 of 1, 4080 bytes
+      Lsot @6684 +2 = 10
+      Isot @6686 +2 = 2
+      Psot @6688 +4 = 4080
+      TPsot @6692 +1 = 0
+      TNsot @6693 +1 = 1
+    SOD @6694 +2
+    Packet data @6696 +4066 = 4066 bytes
+  Tile-part 3.0 @10762 +2081
+    SOT @10762 +12 = tile 3, part 0 of 1, 2081 bytes
+      Lsot @10764 +2 = 10
+      Isot @10766 +2 = 3
+      Psot @10768 +4 = 2081
+      TPsot @10772 +1 = 0
+      TNsot @10773 +1 = 1
+    SOD @10774 +2
+    Packet data @10776 +2067 = 2067 bytes
+  EOC @12843 +2

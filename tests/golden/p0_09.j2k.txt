@@ -1,0 +1,36 @@
+J2K @0 +594 = 594 bytes
+  SOC @0 +2
+  SIZ @2 +43 = 17 x 37, 1 component(s), 8 bit
+    Lsiz @4 +2 = 41
+    Rsiz @6 +2 = $0000
+    Xsiz, Ysiz, XOsiz, YOsiz @8 +16 = 17, 37, 0, 0
+    XTsiz, YTsiz, XTOsiz, YTOsiz @24 +16 = 17, 37, 0, 0
+    Csiz @40 +2 = 1
+    Component 0 @42 +3 = 8 bit, 1 x 1
+  COD @45 +14 = LRCP, 1 layers, 5 levels, code-block 64x64, 9/7
+    Lcod @47 +2 = 12
+    Scod @49 +1
+    Progression order @50 +1 = LRCP
+    Layers @51 +2 = 1
+    MCT @53 +1 = 0
+    Levels @54 +1 = 5
+    xcb, ycb @55 +2 = 64 x 64
+    Code-block style @57 +1 = none
+    Transformation @58 +1 = 9/7 irreversible
+  QCD @59 +37 = style 2, 1 guard bits, 16 step sizes
+    Lqcd @61 +2 = 35
+    Sqcd @63 +1 = scalar expounded, 1 guard bits
+    SPqcd @64 +32 = 16/1915 16/1884 16/1884 16/1853 15/1884 15/1884 15/1853 14/1962 14/1962 14/1986 12/53 12/53 12/120 11/26 11/26 12/1983
+  COM @96 +18 = Kakadu-3.0.7
+    Lcom @98 +2 = 16
+    Rcom @100 +2 = 1
+  Tile-part 0.0 @114 +478
+    SOT @114 +12 = tile 0, part 0 of 1, 478 bytes
+      Lsot @116 +2 = 10
+      Isot @118 +2 = 0
+      Psot @120 +4 = 478
+      TPsot @124 +1 = 0
+      TNsot @125 +1 = 1
+    SOD @126 +2
+    Packet data @128 +464 = 464 bytes
+  EOC @592 +2

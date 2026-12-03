@@ -1,0 +1,72 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{A246E9BA-BF0B-4C81-BACC-0036661D5B63}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="tests\JpxTest.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="tests\JpxFuzz.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="examples\jpxinfo.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="packages\jpx_pascal.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="JpxTest">
+        <MSBuild Projects="tests\JpxTest.dproj"/>
+    </Target>
+    <Target Name="JpxTest:Clean">
+        <MSBuild Projects="tests\JpxTest.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="JpxTest:Make">
+        <MSBuild Projects="tests\JpxTest.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="JpxFuzz">
+        <MSBuild Projects="tests\JpxFuzz.dproj"/>
+    </Target>
+    <Target Name="JpxFuzz:Clean">
+        <MSBuild Projects="tests\JpxFuzz.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="JpxFuzz:Make">
+        <MSBuild Projects="tests\JpxFuzz.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="jpxinfo">
+        <MSBuild Projects="examples\jpxinfo.dproj"/>
+    </Target>
+    <Target Name="jpxinfo:Clean">
+        <MSBuild Projects="examples\jpxinfo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="jpxinfo:Make">
+        <MSBuild Projects="examples\jpxinfo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="jpx_pascal">
+        <MSBuild Projects="packages\jpx_pascal.dproj"/>
+    </Target>
+    <Target Name="jpx_pascal:Clean">
+        <MSBuild Projects="packages\jpx_pascal.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="jpx_pascal:Make">
+        <MSBuild Projects="packages\jpx_pascal.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="JpxTest;JpxFuzz;jpxinfo;jpx_pascal"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="JpxTest:Clean;JpxFuzz:Clean;jpxinfo:Clean;jpx_pascal:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="JpxTest:Make;JpxFuzz:Make;jpxinfo:Make;jpx_pascal:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

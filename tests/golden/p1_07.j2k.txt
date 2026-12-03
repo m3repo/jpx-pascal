@@ -1,0 +1,47 @@
+J2K @0 +569 = 569 bytes
+  SOC @0 +2
+  SIZ @2 +46 = 8 x 12, 2 component(s), 8 bit
+    Lsiz @4 +2 = 44
+    Rsiz @6 +2 = $0002
+    Xsiz, Ysiz, XOsiz, YOsiz @8 +16 = 12, 12, 4, 0
+    XTsiz, YTsiz, XTOsiz, YTOsiz @24 +16 = 12, 12, 4, 0
+    Csiz @40 +2 = 2
+    Component 0 @42 +3 = 8 bit, 4 x 1
+    Component 1 @45 +3 = 8 bit, 1 x 1
+  COD @48 +16 = RPCL, 1 layers, 1 levels, code-block 64x64, 5/3
+    Lcod @50 +2 = 14
+    Scod @52 +1 = precincts SOP EPH
+    Progression order @53 +1 = RPCL
+    Layers @54 +2 = 1
+    MCT @56 +1 = 0
+    Levels @57 +1 = 1
+    xcb, ycb @58 +2 = 64 x 64
+    Code-block style @60 +1 = none
+    Transformation @61 +1 = 5/3 reversible
+    Precincts @62 +2 = 1x1, 2x2
+  COC @64 +13 = component 1: 1 levels, code-block 64x64, 5/3
+    Lcoc @66 +2 = 11
+    Ccoc @68 +1 = 1
+    Scoc @69 +1 = 1
+    Levels @70 +1 = 1
+    xcb, ycb @71 +2 = 64 x 64
+    Code-block style @73 +1 = none
+    Transformation @74 +1 = 5/3 reversible
+    Precincts @75 +2 = 2x2, 4x4
+  QCD @77 +9 = style 0, 2 guard bits, 4 step sizes
+    Lqcd @79 +2 = 7
+    Sqcd @81 +1 = no quantization, 2 guard bits
+    SPqcd @82 +4 = 8 9 9 10
+  COM @86 +47 = Creator: AV-J2K (c) 2000,2001 Algo Vision
+    Lcom @88 +2 = 45
+    Rcom @90 +2 = 1
+  Tile-part 0.0 @133 +434
+    SOT @133 +12 = tile 0, part 0 of 1, 434 bytes
+      Lsot @135 +2 = 10
+      Isot @137 +2 = 0
+      Psot @139 +4 = 434
+      TPsot @143 +1 = 0
+      TNsot @144 +1 = 1
+    SOD @145 +2
+    Packet data @147 +420 = 420 bytes
+  EOC @567 +2

@@ -1,0 +1,68 @@
+JP2 @0 +1368095 = jpx, 1368095 bytes
+  jP   @0 +12
+    LBox, TBox @0 +8 = 12, jP  
+  ftyp @12 +32 = jpx  (\00\00\00\03, jp2 , jpx , jpxb)
+    LBox, TBox @12 +8 = 32, ftyp
+    BR @20 +4 = jpx 
+    MinV @24 +4 = 0
+    CL @28 +16 = \00\00\00\03, jp2 , jpx , jpxb
+  rreq @44 +24
+    LBox, TBox @44 +8 = 24, rreq
+  jp2h @68 +13388
+    LBox, TBox @68 +8 = 13388, jp2h
+    ihdr @76 +22 = 480 x 640, 3 component(s)
+      LBox, TBox @76 +8 = 22, ihdr
+      HEIGHT, WIDTH @84 +8 = 640, 480
+      NC @92 +2 = 3
+      BPC @94 +1 = 16 bit
+      C @95 +1 = 7
+      UnkC @96 +1 = 0
+      IPR @97 +1 = 0
+    colr @98 +13343 = ICC profile, 13332 bytes
+      LBox, TBox @98 +8 = 13343, colr
+      METH @106 +1 = restricted ICC
+      PREC @107 +1 = 0
+      APPROX @108 +1 = 1
+      PROFILE @109 +13332 = 13332 bytes
+    colr @13441 +15 = e-sRGB
+      LBox, TBox @13441 +8 = 15, colr
+      METH @13449 +1 = enumerated
+      PREC @13450 +1 = 1
+      APPROX @13451 +1 = 1
+      EnumCS @13452 +4 = e-sRGB
+  jp2c @13456 +1354639 = 1354631 bytes
+    LBox, TBox @13456 +8 = 1354639, jp2c
+    SOC @13464 +2
+    SIZ @13466 +49 = 480 x 640, 3 component(s), 16 bit
+      Lsiz @13468 +2 = 47
+      Rsiz @13470 +2 = $0001
+      Xsiz, Ysiz, XOsiz, YOsiz @13472 +16 = 480, 640, 0, 0
+      XTsiz, YTsiz, XTOsiz, YTOsiz @13488 +16 = 480, 640, 0, 0
+      Csiz @13504 +2 = 3
+      Component 0 @13506 +3 = 16 bit, 1 x 1
+      Component 1 @13509 +3 = 16 bit, 1 x 1
+      Component 2 @13512 +3 = 16 bit, 1 x 1
+    COD @13515 +14 = LRCP, 1 layers, MCT, 5 levels, code-block 64x64, 5/3
+      Lcod @13517 +2 = 12
+      Scod @13519 +1
+      Progression order @13520 +1 = LRCP
+      Layers @13521 +2 = 1
+      MCT @13523 +1 = 1
+      Levels @13524 +1 = 5
+      xcb, ycb @13525 +2 = 64 x 64
+      Code-block style @13527 +1 = none
+      Transformation @13528 +1 = 5/3 reversible
+    QCD @13529 +21 = style 0, 1 guard bits, 16 step sizes
+      Lqcd @13531 +2 = 19
+      Sqcd @13533 +1 = no quantization, 1 guard bits
+      SPqcd @13534 +16 = 18 19 19 20 19 19 20 19 19 20 19 19 20 19 19 20
+    Tile-part 0.0 @13550 +1354543
+      SOT @13550 +12 = tile 0, part 0 of 1, 1354543 bytes
+        Lsot @13552 +2 = 10
+        Isot @13554 +2 = 0
+        Psot @13556 +4 = 1354543
+        TPsot @13560 +1 = 0
+        TNsot @13561 +1 = 1
+      SOD @13562 +2
+      Packet data @13564 +1354529 = 1354529 bytes
+    EOC @1368093 +2
