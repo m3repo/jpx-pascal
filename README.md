@@ -6,6 +6,9 @@ A JPEG 2000 decoder in Object Pascal, for Delphi and Free Pascal, with no
 dependencies beyond the RTL (`SysUtils`, `Classes`, `Types`, `Math`,
 `SyncObjs`). No DLLs, no linked C objects.
 
+The name follows PDF's `JPXDecode` filter, under which JPEG 2000 images
+are stored in PDF files.
+
 Written for viewers that open untrusted files: every length and index is
 checked, nothing raises out of the public functions, and limits for image
 size and memory are enforced before allocating.
