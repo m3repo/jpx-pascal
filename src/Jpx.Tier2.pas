@@ -126,7 +126,11 @@ type
     FPartStart: TArray<Integer>;     // where each tile-part begins in FBody
     FHeaders: TBytes;                // PPM/PPT packet headers, '' = inline
     FSeparateHeaders: Boolean;
+    FPacketLimit: Integer;           // see PacketList
+    FPacketsFull: Boolean;
     procedure BuildComp(aComp: Integer);
+    procedure AddPacket(var aList: TArray<TJpxPacket>; var aCount: Integer;
+      aC, aR, aP, aL: Integer);
     procedure AddPacketsLRCP(const aPoc: TJpxPoc; var aList: TArray<TJpxPacket>; var aCount: Integer);
     procedure AddPacketsPositional(const aPoc: TJpxPoc; var aList: TArray<TJpxPacket>;
       var aCount: Integer);
@@ -157,6 +161,8 @@ resourcestring
   SErrTagTree = 'tag tree value out of range';
   SErrLblock = 'code-block length indicator too large';
   SErrTooMany = 'tile %d: too many %s (%d)';
+  SMsgTooManyPackets = 'tile %d: data end after %d packets; the headers ask for more ' +
+    'packets than there are bytes';
   SErrPasses = 'code-block with more than 164 coding passes';
   SMsgTruncated = 'tile %d: data end after %d of %d packets';
   SMsgBodyShort = 'tile %d: code-block data extend beyond the tile-part';
@@ -501,8 +507,14 @@ begin
   end;
 end;
 
-procedure AddPacket(var aList: TArray<TJpxPacket>; var aCount: Integer; aC, aR, aP, aL: Integer);
+procedure TJpxTile.AddPacket(var aList: TArray<TJpxPacket>; var aCount: Integer;
+  aC, aR, aP, aL: Integer);
 begin
+  if aCount >= FPacketLimit then
+  begin
+    FPacketsFull := True;
+    Exit;
+  end;
   if aCount >= CJpxMaxPackets then
     raise EJpxError.CreateAt(-1, Format(SErrTooMany, [-1, 'packets', aCount]));
   if aCount = Length(aList) then
@@ -530,6 +542,8 @@ procedure TJpxTile.AddPacketsLRCP(const aPoc: TJpxPoc; var aList: TArray<TJpxPac
       if aL >= Res.LayersDone[P] then
       begin
         AddPacket(aList, aCount, aC, aR, P, aL);
+        if FPacketsFull then
+          Exit;
         Res.LayersDone[P] := aL + 1;
       end;
   end;
@@ -542,13 +556,21 @@ begin
     for L := 0 to aPoc.LayerEnd - 1 do
       for R := aPoc.ResStart to aPoc.ResEnd - 1 do
         for C := aPoc.CompStart to aPoc.CompEnd - 1 do
+        begin
           Precincts(C, R, L);
+          if FPacketsFull then
+            Exit;
+        end;
   end
   else
     for R := aPoc.ResStart to aPoc.ResEnd - 1 do
       for L := 0 to aPoc.LayerEnd - 1 do
         for C := aPoc.CompStart to aPoc.CompEnd - 1 do
+        begin
           Precincts(C, R, L);
+          if FPacketsFull then
+            Exit;
+        end;
 end;
 
 { RPCL, PCRL, CPRL (B.12.1.3 to B.12.1.5): positions on the reference grid
@@ -600,6 +622,8 @@ var
       if L >= Res.LayersDone[aP] then
       begin
         AddPacket(aList, aCount, aC, aR, aP, L);
+        if FPacketsFull then
+          Exit;
         Res.LayersDone[aP] := L + 1;
       end;
   end;
@@ -645,6 +669,8 @@ begin
                 P := PrecinctAt(C, R, X, Y);
                 if P >= 0 then
                   Layers(C, R, P);
+                if FPacketsFull then
+                  Exit;
               end;
               X := X + StepX - X mod StepX;
             end;
@@ -667,6 +693,8 @@ begin
                 P := PrecinctAt(C, R, X, Y);
                 if P >= 0 then
                   Layers(C, R, P);
+                if FPacketsFull then
+                  Exit;
               end;
             X := X + StepX - X mod StepX;
           end;
@@ -689,6 +717,8 @@ begin
             P := PrecinctAt(C, R, X, Y);
             if P >= 0 then
               Layers(C, R, P);
+            if FPacketsFull then
+              Exit;
           end;
           X := X + StepX - X mod StepX;
         end;
@@ -707,6 +737,15 @@ begin
   Result := nil;
   Count := 0;
   MaxRes := 0;
+  // Every packet header takes at least one byte (it ends byte-aligned,
+  // B.10), so there cannot be more packets than header bytes. Damaged
+  // headers may ask for millions of packets per tile; the list stops one
+  // packet after the bytes run out, which is enough to report the end.
+  if FSeparateHeaders then
+    FPacketLimit := Length(FHeaders) + 1
+  else
+    FPacketLimit := Length(FBody) + 1;
+  FPacketsFull := False;
   for C := 0 to High(Comps) do
     if Length(Comps[C].Res) > MaxRes then
       MaxRes := Length(Comps[C].Res);
@@ -740,6 +779,8 @@ begin
       AddPacketsLRCP(Poc, Result, Count)
     else
       AddPacketsPositional(Poc, Result, Count);
+    if FPacketsFull then
+      Break;
   end;
   SetLength(Result, Count);
 end;
@@ -1072,7 +1113,12 @@ begin
       Messages.Add(-1, Format('tile %d: ', [Index]) + E.Message);
     end;
   end;
-  if PacketsRead < PacketsTotal then
+  if FPacketsFull then
+  begin
+    Truncated := True;
+    Messages.Add(-1, Format(SMsgTooManyPackets, [Index, PacketsRead]));
+  end
+  else if PacketsRead < PacketsTotal then
   begin
     Truncated := True;
     Messages.Add(-1, Format(SMsgTruncated, [Index, PacketsRead, PacketsTotal]));

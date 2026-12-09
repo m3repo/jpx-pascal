@@ -41,7 +41,7 @@ uses
   Jpx.Decoder in '..\src\Jpx.Decoder.pas';
 
 const
-  TestStand = '2026-12-03 05:11';
+  TestStand = '2026-12-09 09:15';
 
 var
   Failures: Integer = 0;
@@ -324,6 +324,57 @@ begin
   JpxDecode(SampleJp2, TJpxOptions.Default, Img);
   Expect('decode sample: size', (Img.Width = 64) and (Img.Height = 48) and
     (Length(Img.Planes) = 1));
+end;
+
+{ Damaged headers may ask for millions of packets per tile (here 65535
+  layers x 5 resolutions x 3 components in each of 256 tiles with 5 bytes
+  of data); tier 2 must not list more packets than the data can hold.
+  Found by JpxFuzz: before, such a file took minutes. }
+procedure TestManyPackets;
+var
+  Wr: TByteWriter;
+  Img: TJpxImage;
+  Opt: TJpxOptions;
+  T0: TDateTime;
+  I, T: Integer;
+  Reported: Boolean;
+begin
+  Wr.Data := nil;
+  Wr.W(JpxSOC);
+  Wr.W(JpxSIZ); Wr.W(38 + 3 * 3); Wr.W(0);
+  Wr.D(256); Wr.D(256); Wr.D(0); Wr.D(0);   // Xsiz Ysiz XOsiz YOsiz
+  Wr.D(16); Wr.D(16); Wr.D(0); Wr.D(0);     // XTsiz YTsiz XTOsiz YTOsiz
+  Wr.W(3);
+  for I := 1 to 3 do
+  begin
+    Wr.B(7); Wr.B(1); Wr.B(1);
+  end;
+  Wr.W(JpxCOD); Wr.W(12);
+  Wr.B(0); Wr.B(JpxLRCP); Wr.W(65535); Wr.B(0);  // Scod, progression, layers, MCT
+  Wr.B(4); Wr.B(2); Wr.B(2); Wr.B(0); Wr.B(1);  // levels, 16x16, style, 5/3
+  Wr.W(JpxQCD); Wr.W(3 + 13);
+  Wr.B($40);                                   // no quantization, 2 guard bits
+  for I := 1 to 13 do
+    Wr.B($40);
+  for T := 0 to 255 do
+  begin
+    Wr.W(JpxSOT); Wr.W(10); Wr.W(T); Wr.D(12 + 2 + 5); Wr.B(0); Wr.B(1);
+    Wr.W(JpxSOD);
+    for I := 1 to 5 do
+      Wr.B(I);
+  end;
+  Wr.W(JpxEOC);
+
+  Opt := TJpxOptions.Default;
+  Opt.Threads := 1;
+  T0 := Now;
+  JpxDecode(Wr.Data, Opt, Img);
+  Expect('many packets: decoded within 2 s', (Now - T0) * 86400 < 2);
+  Reported := False;
+  for I := 0 to High(Img.Messages) do
+    if Pos('more packets than there are bytes', Img.Messages[I]) > 0 then
+      Reported := True;
+  Expect('many packets: reported', Reported and (Img.Status = jsPartial));
 end;
 
 { DropBitPlanes: same geometry, and 0 is the plain decode. }
@@ -735,6 +786,7 @@ begin
   TestDamaged;
   TestMq;
   TestDecodeSample;
+  TestManyPackets;
   TestDropBitPlanes;
   TestPool;
   if (Length(Args) >= 3) and (Args[0] = '-conformance') then
