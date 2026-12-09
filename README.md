@@ -85,6 +85,14 @@ or decodes it (`-o out.pgm|out.ppm|out.pgx`; PGX writes every component in
 its own bit depth, as the ISO references). `-r <levels>` drops resolution
 levels, `-j <threads>` sets the threads, `-b <planes>` drops bit-planes.
 
+`examples/vcl/JpxView.dpr` (Delphi, VCL) shows a file in a window;
+`examples/vcl/JpxVcl.pas` turns a decoded image into a `TBitmap` (grey, RGB,
+sYCC and palette images) and can be used on its own:
+
+```pascal
+Bmp := JpxDecodeBitmap(Data, TJpxOptions.Default, Img);   // nil: see Img.Status
+```
+
 ## Options
 
 Always start from `TJpxOptions.Default`.

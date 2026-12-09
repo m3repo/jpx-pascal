@@ -12,6 +12,9 @@
         <Projects Include="examples\jpxinfo.dproj">
             <Dependencies/>
         </Projects>
+        <Projects Include="examples\vcl\JpxView.dproj">
+            <Dependencies/>
+        </Projects>
         <Projects Include="packages\jpx_pascal.dproj">
             <Dependencies/>
         </Projects>
@@ -50,6 +53,15 @@
     <Target Name="jpxinfo:Make">
         <MSBuild Projects="examples\jpxinfo.dproj" Targets="Make"/>
     </Target>
+    <Target Name="JpxView">
+        <MSBuild Projects="examples\vcl\JpxView.dproj"/>
+    </Target>
+    <Target Name="JpxView:Clean">
+        <MSBuild Projects="examples\vcl\JpxView.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="JpxView:Make">
+        <MSBuild Projects="examples\vcl\JpxView.dproj" Targets="Make"/>
+    </Target>
     <Target Name="jpx_pascal">
         <MSBuild Projects="packages\jpx_pascal.dproj"/>
     </Target>
@@ -60,13 +72,13 @@
         <MSBuild Projects="packages\jpx_pascal.dproj" Targets="Make"/>
     </Target>
     <Target Name="Build">
-        <CallTarget Targets="JpxTest;JpxFuzz;jpxinfo;jpx_pascal"/>
+        <CallTarget Targets="JpxTest;JpxFuzz;jpxinfo;JpxView;jpx_pascal"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="JpxTest:Clean;JpxFuzz:Clean;jpxinfo:Clean;jpx_pascal:Clean"/>
+        <CallTarget Targets="JpxTest:Clean;JpxFuzz:Clean;jpxinfo:Clean;JpxView:Clean;jpx_pascal:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="JpxTest:Make;JpxFuzz:Make;jpxinfo:Make;jpx_pascal:Make"/>
+        <CallTarget Targets="JpxTest:Make;JpxFuzz:Make;jpxinfo:Make;JpxView:Make;jpx_pascal:Make"/>
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>

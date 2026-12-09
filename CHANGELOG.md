@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- VCL example `examples/vcl/JpxView` and `JpxVcl.pas` (decoded image as
+  `TBitmap`: grey, RGB, sYCC, palette).
+
 ## 0.9.0 (2026-12-09)
 
 First public version.
