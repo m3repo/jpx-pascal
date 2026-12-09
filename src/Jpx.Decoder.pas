@@ -115,8 +115,11 @@ function JpxDecode(const aData: TBytes; const aOptions: TJpxOptions;
 
 { Plane values scaled to 8 bit, interleaved, components up-sampled to the
   image grid (nearest neighbour). aComponents = 1..4 first planes; no colour
-  conversion, no palette. For examples and tests. }
-function JpxToInterleaved8(const aImage: TJpxImage; aComponents: Integer): TBytes;
+  conversion, no palette. For examples and tests. The image grid can be far
+  larger than the planes (sub-sampling): nil when the result would take more
+  than aMaxBytes. }
+function JpxToInterleaved8(const aImage: TJpxImage; aComponents: Integer;
+  aMaxBytes: Int64 = 512 * 1024 * 1024): TBytes;
 
 function JpxReadInfo(const aData: TBytes; out aInfo: TJpxInfo): Boolean;
 
@@ -1410,14 +1413,22 @@ begin
   end;
 end;
 
-function JpxToInterleaved8(const aImage: TJpxImage; aComponents: Integer): TBytes;
+function JpxToInterleaved8(const aImage: TJpxImage; aComponents: Integer;
+  aMaxBytes: Int64): TBytes;
 var
   C, X, Y, SX, SY, V, Bits: Integer;
   Plane: ^TJpxPlane;
+  Size: Int64;
 begin
+  Result := nil;
   if aComponents > Length(aImage.Planes) then
     aComponents := Length(aImage.Planes);
-  SetLength(Result, aImage.Width * aImage.Height * aComponents);
+  if (aComponents < 1) or (aImage.Width <= 0) or (aImage.Height <= 0) then
+    Exit;
+  Size := Int64(aImage.Width) * aImage.Height * aComponents;
+  if (Size > aMaxBytes) or (Size > MaxInt) then
+    Exit;
+  SetLength(Result, Size);
   for C := 0 to aComponents - 1 do
   begin
     Plane := @aImage.Planes[C];

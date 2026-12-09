@@ -111,6 +111,11 @@ begin
   else
     Comps := 1;
   Pix := JpxToInterleaved8(Img, Comps);
+  if Pix = nil then
+  begin
+    Writeln('! image too large for 8-bit output (', Img.Width, ' x ', Img.Height, ')');
+    Exit;
+  end;
   if Comps = 3 then
     Head := AnsiString(Format('P6'#10'%d %d'#10'255'#10, [Img.Width, Img.Height]))
   else

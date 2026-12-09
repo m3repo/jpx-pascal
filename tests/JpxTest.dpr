@@ -41,7 +41,7 @@ uses
   Jpx.Decoder in '..\src\Jpx.Decoder.pas';
 
 const
-  TestStand = '2026-12-09 09:15';
+  TestStand = '2026-12-09 10:11';
 
 var
   Failures: Integer = 0;
@@ -375,6 +375,32 @@ begin
     if Pos('more packets than there are bytes', Img.Messages[I]) > 0 then
       Reported := True;
   Expect('many packets: reported', Reported and (Img.Status = jsPartial));
+end;
+
+{ JpxToInterleaved8 up-samples to the image grid, which sub-sampling can
+  make far larger than the planes: it must stay within its limit (and not
+  overflow 32 bits computing the size). Found by JpxFuzz. }
+procedure TestInterleavedLimit;
+var
+  Img: TJpxImage;
+  Pix: TBytes;
+begin
+  Img := Default(TJpxImage);
+  Img.Width := 100000;
+  Img.Height := 100000;
+  SetLength(Img.Planes, 1);
+  Img.Planes[0].Width := 1;
+  Img.Planes[0].Height := 1;
+  Img.Planes[0].Dx := 255;
+  Img.Planes[0].Dy := 255;
+  Img.Planes[0].Precision := 8;
+  SetLength(Img.Planes[0].Data, 1);
+  Pix := JpxToInterleaved8(Img, 1);
+  Expect('interleaved: nil above the limit', Pix = nil);
+  Img.Width := 300;
+  Img.Height := 200;
+  Pix := JpxToInterleaved8(Img, 1);
+  Expect('interleaved: within the limit', Length(Pix) = 300 * 200);
 end;
 
 { DropBitPlanes: same geometry, and 0 is the plain decode. }
@@ -787,6 +813,7 @@ begin
   TestMq;
   TestDecodeSample;
   TestManyPackets;
+  TestInterleavedLimit;
   TestDropBitPlanes;
   TestPool;
   if (Length(Args) >= 3) and (Args[0] = '-conformance') then
